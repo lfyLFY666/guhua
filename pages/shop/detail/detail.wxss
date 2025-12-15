@@ -1,0 +1,110 @@
+/* 页面容器 */
+.container {
+  padding: 20rpx;
+  padding-bottom: 120rpx; /* 为底部栏留出空间 */
+  background-color: #fff;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 商品轮播图 */
+.product-image-container {
+  width: 100%;
+  height: 750rpx;
+  margin-bottom: 30rpx;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+}
+
+/* 商品信息区域 */
+.product-info {
+  padding: 20rpx;
+  background-color: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.product-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.product-artist {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.product-price {
+  font-size: 40rpx;
+  color: #FF6B6B;
+  font-weight: bold;
+}
+
+/* 商品描述区域 */
+.product-description, .artist-info {
+  padding: 20rpx;
+  background-color: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+  padding-left: 20rpx;
+  border-left: 8rpx solid #FFE4B5;
+}
+
+.description-content, .artist-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 底部购买栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  padding: 20rpx;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.contact-btn, .buy-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+
+.contact-btn {
+  background-color: #fff;
+  color: #666;
+  border: 2rpx solid #ddd;
+}
+
+.buy-btn {
+  background-color: #FFE4B5;
+  color: #333;
+  border: none;
+} 

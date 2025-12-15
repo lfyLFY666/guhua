@@ -1,0 +1,116 @@
+<!--pages/product/product.wxml-->
+<view wx:if="{{ isExamine }}">
+  <view class="page">
+  <view class="page__hd">
+    <view class="page__title">古画处理与创意生成小程序</view>
+    <view class="page__title">图片压缩1x</view>
+  </view>
+<form bindsubmit="game">
+
+<!--选择照片1-->
+<view class="con_list">
+  <view class="list">
+    <view class="img_list">
+      <image class="img" src="{{img2}}" mode="widthFix"></image>
+    </view>
+      <view class="txt_list">
+        <button style="width:130px" class="ch1" plain="true" type="mini"  bindtap="img1">变换前</button>
+      </view>
+  </view>
+  <view class="list list2">
+    <view class="img_list">
+      <image class="img" show-menu-by-longpress  src="{{img3}}"  mode="widthFix"></image>
+    </view>
+    <button style="width:130px" class="ch2" type="mini"  plain="true" >变换后</button>
+  </view>
+</view>
+<!--按钮1-->
+<view class="addBtnView"> 
+<text decode>&nbsp;</text>
+  <button class="bidui" type="default" bindtap="game"  plain="true">像素压缩</button> 
+ 
+</view>
+</form>
+<text>\n\n\n</text>
+</view>
+</view>
+
+<view wx:else>
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <text class="title">自由产品设计</text>
+    <text class="subtitle">将您的需求转换为传统艺术风格</text>
+  </view>
+
+  <!-- 图片上传区域 -->
+  <view class="upload-section">
+    <view class="upload-area" bindtap="chooseImage" wx:if="{{!selectedImage}}">
+      <image class="upload-icon" src="/images/上传.png" mode="aspectFit"></image>
+      <text class="upload-text">点击上传图片</text>
+      <text class="upload-hint">支持PNG、JPG、JPEG、GIF、BMP、WEBP格式</text>
+    </view>
+    
+    <view class="image-preview" wx:if="{{selectedImage}}">
+      <image class="preview-image" src="{{selectedImage}}" mode="aspectFit"></image>
+      <view class="image-actions">
+        <button class="action-btn" bindtap="chooseImage">重新选择</button>
+        <button class="action-btn delete" bindtap="clearImage">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 风格选择区域 -->
+  <view class="style-section card">
+    <text class="section-title">选择风格</text>
+    <scroll-view class="style-grid" scroll-x="true" show-scrollbar="false">
+      <view class="style-item {{selectedStyle === '1' ? 'selected' : ''}}" 
+            bindtap="selectStyle" data-style="1">
+        <view class="style-icon">🏺</view>
+        <text class="style-name">青花瓷风格</text>
+        <text class="style-desc">物体上有青花瓷的图案</text>
+      </view>
+      <view class="style-item {{selectedStyle === '2' ? 'selected' : ''}}" 
+            bindtap="selectStyle" data-style="2">
+        <view class="style-icon">🏛️</view>
+        <text class="style-name">清明上河图风格</text>
+        <text class="style-desc">物体上有清明上河图的图案</text>
+      </view>
+      <view class="style-item {{selectedStyle === '3' ? 'selected' : ''}}" 
+            bindtap="selectStyle" data-style="3">
+        <view class="style-icon">✂️</view>
+        <text class="style-name">剪纸风格</text>
+        <text class="style-desc">物体上有剪纸的图案</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 转换按钮 -->
+  <view class="action-section">
+    <button class="convert-btn {{canConvert ? '' : 'disabled'}}" 
+            bindtap="convertImage" disabled="{{!canConvert}}">
+      <text wx:if="{{!converting}}">开始设计您的产品</text>
+      <view wx:if="{{converting}}" class="loading">
+        <text>设计中...</text>
+      </view>
+    </button>
+  </view>
+
+  <!-- 结果展示区域 -->
+  <view class="result-section" wx:if="{{resultImage}}">
+    <text class="section-title">转换结果</text>
+    <view class="result-container">
+      <image class="result-image" src="{{resultImage}}" mode="aspectFit"></image>
+      <view class="result-actions">
+        <button class="action-btn" bindtap="saveImage">保存图片</button>
+        <button class="action-btn" bindtap="shareResult">分享</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-message" wx:if="{{errorMessage}}">
+    <text>{{errorMessage}}</text>
+  </view>
+</view>
+</view>

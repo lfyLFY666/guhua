@@ -1,0 +1,162 @@
+<view wx:if="{{ isExamine }}">
+  <view class="page">
+  <view class="page__hd">
+    <view class="page__title">古画处理与创意生成小程序</view>
+    <view class="page__title">图片压缩2x</view>
+  </view>
+<form bindsubmit="game">
+
+<!--选择照片1-->
+<view class="con_list">
+  <view class="list">
+    <view class="img_list">
+      <image class="img" src="{{img3}}" mode="widthFix"></image>
+    </view>
+      <view class="txt_list">
+        <button style="width:130px" class="ch1" plain="true" type="mini"  bindtap="img1">变换前</button>
+      </view>
+  </view>
+  <view class="list list2">
+    <view class="img_list">
+      <image class="img" show-menu-by-longpress  src="{{img4}}"  mode="widthFix"></image>
+    </view>
+    <button style="width:130px" class="ch2" type="mini"  plain="true" >变换后</button>
+  </view>
+</view>
+<!--按钮1-->
+<view class="addBtnView"> 
+<text decode>&nbsp;</text>
+  <button class="bidui" type="default" bindtap="game"  plain="true">像素压缩</button> 
+ 
+</view>
+</form>
+<text>\n\n\n</text>
+</view>
+</view>
+
+<view wx:else>
+<view class="container">
+
+<!-- 在页面顶部添加 -->
+<view class="ai-header">
+  <image src="/tabimages/zheng-active.png" class="avatar"></image>
+  <view class="intro-text">
+    <text class="title">我是 自主规划agnet</text>
+    <text class="desc">很高兴见到你！\n我可以帮你写代码、读文件、写作各种创意内容，\n请把你的任务交给我吧~</text>
+  </view>
+</view>
+  <!-- 消息列表 -->
+  <scroll-view 
+    class="message-list" 
+    scroll-y 
+    scroll-top="{{scrollTop}}"
+    scroll-into-view="{{scrollId}}"
+    scroll-with-animation="true"
+  >
+    <block wx:for="{{messages}}" wx:key="id">
+      <!-- 加载状态 -->
+      <view 
+        wx:if="{{item.type === 'loading'}}" 
+        class="message ai"
+        id="{{item.id}}"
+      >
+        <image class="avatar" src="{{item.avatar}}" />
+        <view class="bubble ai-bubble">
+          <view class="typing-indicator">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 用户消息 -->
+      <view 
+        wx:if="{{item.isUser}}" 
+        class="message user"
+        id="{{item.id}}"
+      >
+        <view class="bubble user-bubble">
+          <block wx:if="{{item.type === 'text'}}">
+            <rich-text nodes="{{item.content}}" />
+          </block>
+          <block wx:if="{{item.type === 'image'}}">
+            <view class="media-container">
+              <image class="media image" src="{{item.content}}" mode="widthFix" />
+              <view wx:if="{{item.status === 'uploading'}}" class="upload-status">
+                <text>上传中</text>
+                <view class="loading-dots">
+                  <text>.</text><text>.</text><text>.</text>
+                </view>
+              </view>
+              <view 
+                wx:if="{{item.status === 'error'}}" 
+                class="upload-status error"
+                bindtap="retryUpload"
+                data-id="{{item.id}}"
+              >
+                <text>点击重试</text>
+              </view>
+            </view>
+          </block>
+        </view>
+        <image class="avatar" src="{{item.avatar}}" />
+      </view>
+
+      <!-- AI消息 -->
+      <view 
+        wx:if="{{!item.isUser && item.type !== 'loading'}}" 
+        class="message ai"
+        id="{{item.id}}"
+      >
+        <image class="avatar" src="{{item.avatar}}" />
+        <view class="bubble ai-bubble">
+          <block wx:if="{{item.type === 'text'}}">
+            <rich-text nodes="{{item.content}}" />
+          </block>
+          
+          <block wx:if="{{item.type === 'image'}}">
+            <image class="media image" src="{{item.content}}" mode="widthFix" />
+          </block>
+          
+          <block wx:if="{{item.type === 'audio'}}">
+            <audio class="media audio" src="{{item.url}}" controls />
+          </block>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <button 
+      class="action-btn attach-btn" 
+      bindtap="uploadFile" 
+      disabled="{{uploading}}"
+    >
+      <image 
+        src="{{uploading ? '/tabimages/zheng-not.png' : '/tabimages/zheng-not.png'}}" 
+        class="icon" 
+      />
+    </button>
+    
+    <input 
+      class="input" 
+      value="{{inputText}}" 
+      placeholder="输入消息..." 
+      placeholder-class="placeholder"
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="sendMessage"
+    />
+    
+    <button 
+      class="action-btn send-btn" 
+      bindtap="sendMessage"
+      hover-class="send-btn-hover"
+    >
+      <image src="/tabimages/zheng-not.png" class="icon" />
+    </button>
+  </view>
+</view>
+</view>

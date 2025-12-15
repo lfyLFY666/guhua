@@ -1,0 +1,340 @@
+/* pages/duilian/duilian.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 页面标题 */
+.header {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40rpx 30rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+  background: linear-gradient(45deg, #b71c1c, #d32f2f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #666;
+  font-style: italic;
+}
+
+/* 表单区域 */
+.form-section {
+  background: rgba(255, 255, 255, 0.95);
+  margin: 0 30rpx 30rpx;
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+  text-align: center;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background: linear-gradient(45deg, #b71c1c, #d32f2f);
+  border-radius: 2rpx;
+}
+
+/* 输入组 */
+.input-group {
+  margin-bottom: 30rpx;
+}
+
+.input-label {
+  font-size: 28rpx;
+  color: #555;
+  margin-bottom: 15rpx;
+  font-weight: 500;
+}
+
+.input-field {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 30rpx;
+  background: #fafafa;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.input-field:focus {
+  border-color: #b71c1c;
+  background: #fff;
+  box-shadow: 0 0 0 6rpx rgba(183, 28, 28, 0.1);
+}
+
+.hengpi-input {
+  background: linear-gradient(135deg, #fff5f5, #ffe8e8);
+  border-color: #ffcdd2;
+}
+
+/* 对联组 */
+.couplet-group {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.couplet-group .input-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* 样式选择 */
+.style-section {
+  margin-bottom: 40rpx;
+}
+
+.style-group {
+  display: flex;
+  gap: 20rpx;
+}
+
+.style-item {
+  flex: 1;
+}
+
+.style-label {
+  font-size: 28rpx;
+  color: #555;
+  margin-bottom: 15rpx;
+  font-weight: 500;
+}
+
+.picker-field {
+  height: 80rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 30rpx;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.picker-field:active {
+  border-color: #b71c1c;
+  background: #fff;
+}
+
+.picker-arrow {
+  font-size: 24rpx;
+  color: #999;
+  transition: transform 0.3s ease;
+}
+
+.picker-field:active .picker-arrow {
+  transform: rotate(180deg);
+}
+
+/* 按钮区域 */
+.button-section {
+  margin-top: 40rpx;
+}
+
+.generate-btn {
+  width: 100%;
+  height: 100rpx;
+  background: linear-gradient(45deg, #b71c1c, #d32f2f);
+  border: none;
+  border-radius: 50rpx;
+  color: white;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 20rpx rgba(183, 28, 28, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.generate-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.generate-btn:active::before {
+  left: 100%;
+}
+
+.generate-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 10rpx rgba(183, 28, 28, 0.4);
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15rpx;
+}
+
+.btn-icon {
+  font-size: 36rpx;
+}
+
+/* 结果区域 */
+.result-section {
+  background: rgba(255, 255, 255, 0.95);
+  margin: 0 30rpx 30rpx;
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  animation: slideInUp 0.5s ease;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-container {
+  text-align: center;
+}
+
+.result-image {
+  width: 100%;
+  max-width: 600rpx;
+  border-radius: 15rpx;
+  box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.15);
+  margin-bottom: 30rpx;
+}
+
+.result-actions {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+}
+
+.action-btn {
+  flex: 1;
+  max-width: 200rpx;
+  height: 70rpx;
+  border-radius: 35rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.save-btn {
+  background: linear-gradient(45deg, #4caf50, #66bb6a);
+  color: white;
+  box-shadow: 0 4rpx 15rpx rgba(76, 175, 80, 0.3);
+}
+
+.share-btn {
+  background: linear-gradient(45deg, #2196f3, #42a5f5);
+  color: white;
+  box-shadow: 0 4rpx 15rpx rgba(33, 150, 243, 0.3);
+}
+
+.action-btn:active {
+  transform: translateY(2rpx);
+}
+
+/* 提示区域 */
+.tips-section {
+  background: rgba(255, 255, 255, 0.9);
+  margin: 0 30rpx 40rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.tips-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.tips-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.tip-item {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+  padding-left: 20rpx;
+  position: relative;
+}
+
+.tip-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12rpx;
+  width: 8rpx;
+  height: 8rpx;
+  background: #b71c1c;
+  border-radius: 50%;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .couplet-group {
+    flex-direction: column;
+    gap: 20rpx;
+  }
+  
+  .style-group {
+    flex-direction: column;
+    gap: 20rpx;
+  }
+  
+  .result-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .action-btn {
+    max-width: 300rpx;
+  }
+}

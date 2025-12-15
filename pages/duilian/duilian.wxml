@@ -1,0 +1,154 @@
+<!--pages/duilian/duilian.wxml-->
+<view wx:if="{{ isExamine }}">
+  <view class="page">
+  <view class="page__hd">
+    <view class="page__title">古画处理与创意生成小程序</view>
+    <view class="page__title">图片压缩2x</view>
+  </view>
+<form bindsubmit="game">
+
+<!--选择照片1-->
+<view class="con_list">
+  <view class="list">
+    <view class="img_list">
+      <image class="img" src="{{img3}}" mode="widthFix"></image>
+    </view>
+      <view class="txt_list">
+        <button style="width:130px" class="ch1" plain="true" type="mini"  bindtap="img1">变换前</button>
+      </view>
+  </view>
+  <view class="list list2">
+    <view class="img_list">
+      <image class="img" show-menu-by-longpress  src="{{img4}}"  mode="widthFix"></image>
+    </view>
+    <button style="width:130px" class="ch2" type="mini"  plain="true" >变换后</button>
+  </view>
+</view>
+<!--按钮1-->
+<view class="addBtnView"> 
+<text decode>&nbsp;</text>
+  <button class="bidui" type="default" bindtap="game"  plain="true">像素压缩</button> 
+ 
+</view>
+</form>
+<text>\n\n\n</text>
+</view>
+</view>
+
+<view wx:else>
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <view class="title">书法对联</view>
+    <view class="subtitle">书法艺术，现代呈现</view>
+  </view>
+
+  <!-- 输入表单 -->
+  <view class="form-section">
+    <view class="section-title">输入对联内容</view>
+    
+    <!-- 横批输入 -->
+    <view class="input-group">
+      <view class="input-label">横批</view>
+      <input 
+        class="input-field hengpi-input" 
+        placeholder="请输入横批内容" 
+        model:value="{{hengpi}}" 
+        bindinput="onInputHengpi" 
+        maxlength="10"
+      />
+    </view>
+
+    <!-- 上下联输入 -->
+    <view class="couplet-group">
+      <view class="input-group">
+        <view class="input-label">上联</view>
+        <input 
+          class="input-field" 
+          placeholder="请输入上联内容" 
+          model:value="{{shanglian}}" 
+          bindinput="onInputShanglian" 
+          maxlength="20"
+        />
+      </view>
+      
+      <view class="input-group">
+        <view class="input-label">下联</view>
+        <input 
+          class="input-field" 
+          placeholder="请输入下联内容" 
+          model:value="{{xialian}}" 
+          bindinput="onInputXialian" 
+          maxlength="20"
+        />
+      </view>
+    </view>
+
+    <!-- 样式选择 -->
+    <view class="style-section">
+      <view class="section-title">选择样式</view>
+      
+      <view class="style-group">
+        <view class="style-item">
+          <view class="style-label">字体</view>
+          <picker mode="selector" range="{{fontList}}" range-key="name" bindchange="onFontChange">
+            <view class="picker-field">
+              <text>{{fontList[selectedFontIndex].name}}</text>
+              <view class="picker-arrow">▼</view>
+            </view>
+          </picker>
+        </view>
+        
+        <view class="style-item">
+          <view class="style-label">纸张</view>
+          <picker mode="selector" range="{{paperList}}" range-key="name" bindchange="onPaperChange">
+            <view class="picker-field">
+              <text>{{paperList[selectedPaperIndex].name}}</text>
+              <view class="picker-arrow">▼</view>
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+
+    <!-- 生成按钮 -->
+    <view class="button-section">
+      <button class="generate-btn" bindtap="onSubmit">
+        <view class="btn-content">
+          <view class="btn-icon">🎨</view>
+          <text>生成对联</text>
+        </view>
+      </button>
+    </view>
+  </view>
+
+  <!-- 结果展示 -->
+  <view class="result-section" wx:if="{{imageUrl}}">
+    <view class="section-title">生成结果</view>
+    <view class="result-container">
+      <image 
+        class="result-image" 
+        src="{{imageUrl}}" 
+        mode="widthFix" 
+        bindload="onImageLoad"
+        binderror="onImageError"
+      />
+      <view class="result-actions">
+        <button class="action-btn save-btn" bindtap="onSaveImage">保存图片</button>
+        <button class="action-btn share-btn" bindtap="onShareImage">分享</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 使用提示 -->
+  <view class="tips-section">
+    <view class="tips-title">💡 使用提示</view>
+    <view class="tips-content">
+      <view class="tip-item">• 横批建议4-8个字</view>
+      <view class="tip-item">• 上下联字数要相等</view>
+      <view class="tip-item">• 可以选择不同字体和纸张风格</view>
+      <view class="tip-item">• 生成后可保存或分享</view>
+    </view>
+  </view>
+</view>
+</view>

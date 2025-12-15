@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "古画工具",
+  "navigationBarBackgroundColor": "#667eea",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#667eea",
+  "backgroundTextStyle": "light",
+  "usingComponents": {
+    "hiddenbox":"../../components/mybox/mybox"
+  }
+}

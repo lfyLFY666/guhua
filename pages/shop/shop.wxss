@@ -1,0 +1,208 @@
+/* pages/shop/shop.wxss */
+/* 页面容器样式：设置整体背景色和内边距 */
+.container {
+  padding: 20rpx;
+  background-color: #FFF5F0;  /* 温暖的米色背景 */
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 搜索栏样式：设置搜索框的外观和布局 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  padding: 20rpx;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 6rpx rgba(255, 140, 0, 0.1);
+}
+
+/* 搜索输入框样式：设置输入框的大小和字体 */
+.search-bar input {
+  flex: 1;
+  height: 60rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #8B4513;  /* 深棕色文字 */
+}
+
+/* 分类导航栏样式：设置分类选项的布局和外观 */
+.category-list {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx;
+  background-color: #fff;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 6rpx rgba(255, 140, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 分类选项样式：设置每个分类按钮的外观 */
+.category-item {
+  padding: 12rpx 36rpx;
+  font-size: 28rpx;
+  color: #D2691E;  /* 暖棕色文字 */
+  border-radius: 30rpx;
+  transition: all 0.3s ease;
+  position: relative;
+  text-align: center;
+  min-width: 120rpx;
+}
+
+/* 当前选中分类的样式：突出显示当前选中的分类 */
+.category-item.active {
+  background-color: #FF8C00;  /* 深橙色背景 */
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 4rpx 8rpx rgba(255, 140, 0, 0.2);
+}
+
+/* 商品列表容器样式 */
+.product-container {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 商品列表样式：设置商品卡片的网格布局 */
+.product-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.product-list .product-item {
+  flex: 1;
+  min-width: calc(50% - 10rpx);
+  max-width: calc(50% - 10rpx);
+}
+
+/* 商品卡片样式：设置每个商品卡片的外观和阴影效果 */
+.product-item {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(255, 140, 0, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* 商品图片样式：设置商品图片的大小和填充方式 */
+.product-image {
+  width: 100%;
+  height: 340rpx;
+  background-color: #FFF5F0;  /* 温暖的米色背景 */
+  object-fit: cover;
+  display: block;
+}
+
+/* 商品信息容器样式：设置商品信息的内部间距 */
+.product-info {
+  padding: 20rpx;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+/* 商品标题样式：设置标题的字体大小和颜色 */
+.product-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #8B4513;  /* 深棕色文字 */
+  display: block;
+  margin-bottom: 12rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 创作者信息样式：设置创作者信息的字体大小和颜色 */
+.product-artist {
+  font-size: 24rpx;
+  color: #D2691E;  /* 暖棕色文字 */
+  display: block;
+  margin-bottom: 12rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 商品价格样式：设置价格的字体大小和颜色 */
+.product-price {
+  font-size: 32rpx;
+  color: #FF4500;  /* 暖红色价格 */
+  font-weight: bold;
+  display: block;
+}
+
+/* 添加商品卡片悬停效果 */
+.product-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(255, 140, 0, 0.06);
+}
+
+/* 添加分类切换动画 */
+@keyframes categorySwitch {
+  from {
+    opacity: 0;
+    transform: translateY(10rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-list {
+  animation: categorySwitch 0.3s ease;
+}
+
+
+/* ai样式 */
+.ai-assistant {
+  position: fixed;
+  right: 30rpx;
+  bottom: 100rpx;
+  z-index: 9999;
+  min-width: 160rpx;
+  height: 90rpx;
+  border-radius: 45rpx;
+  box-shadow: 0 8rpx 32rpx rgba(255, 140, 0, 0.25);
+  background: linear-gradient(90deg, #ffb347 0%, #ffcc33 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+  padding: 0 32rpx;
+  animation: ai-float 1.6s infinite ease-in-out alternate;
+}
+
+@keyframes ai-float {
+  from { box-shadow: 0 8rpx 32rpx rgba(255, 140, 0, 0.25); transform: translateY(0); }
+  to { box-shadow: 0 16rpx 48rpx rgba(255, 140, 0, 0.35); transform: translateY(-8rpx); }
+}
+
+.ai-assistant:active {
+  transform: scale(0.97);
+}
+
+.icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: 16rpx;
+}
+
+.ai-text {
+  font-size: 32rpx;
+  color: #fff;
+  font-weight: bold;
+  letter-spacing: 4rpx;
+  text-shadow: 0 2rpx 8rpx rgba(255, 140, 0, 0.18);
+}

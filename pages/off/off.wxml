@@ -1,0 +1,248 @@
+<!-- 装饰性元素 -->
+<view wx:if="{{ isExamine }}">
+  <view class="page">
+  <view class="page__hd">
+    <view class="page__title">画处理与创意生成小程序</view>
+    <view class="page__title">图片压缩2x</view>
+  </view>
+<form bindsubmit="game">
+
+<!--选择照片1-->
+<view class="con_list">
+  <view class="list">
+    <view class="img_list">
+      <image class="img" src="{{img3}}" mode="widthFix"></image>
+    </view>
+      <view class="txt_list">
+        <button style="width:130px" class="ch1" plain="true" type="mini"  bindtap="img1">变换前</button>
+      </view>
+  </view>
+  <view class="list list2">
+    <view class="img_list">
+      <image class="img" show-menu-by-longpress  src="{{img4}}"  mode="widthFix"></image>
+    </view>
+    <button style="width:130px" class="ch2" type="mini"  plain="true" >变换后</button>
+  </view>
+</view>
+<!--按钮1-->
+<view class="addBtnView"> 
+<text decode>&nbsp;</text>
+  <button class="bidui" type="default" bindtap="game"  plain="true">像素压缩</button> 
+ 
+</view>
+</form>
+<text>\n\n\n</text>
+</view>
+</view>
+
+<view wx:else>
+<view class="decoration"></view>
+<view class="decoration"></view>
+<view class="decoration"></view>
+<view class="wave-decoration"></view>
+
+<view wx:if="{{ isExamine }}" class="examine-container">
+  <view class="button-row">
+    <button class="image-text-button" bindtap="gotocompress">
+      <view class="button-icon"></view>
+      <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/yasuotupian.png" class="image" ></image>
+      <text class="button-text">图像内存压缩</text>
+    </button>
+    <button class="image-text-button" bindtap="gotochange">
+      <view class="button-icon"></view>
+      <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/jieping.png" class="image"></image>
+      <text class="button-text">图像尺寸变换</text>
+    </button>
+  </view>
+</view>
+
+<!-- 正常显示页面 -->
+<view wx:else class="main-container">
+  <!--导航条-->
+  <view class="navbar">
+    <text wx:for="{{navbar}}" data-idx="{{index}}" class="item {{currentTab==index ? 'active' : ''}}" wx:key="unique" bindtap="navbarTap">{{item}}</text>
+  </view>
+  
+  <!-- 内容区域 -->
+  <view class="content-area">
+    <!--1-->
+    <view hidden="{{currentTab!==0}}" class="tab-content">
+      <view class="button-row">
+        <button class="image-text-button" bindtap="gotoziti">
+          <view class="button-icon"></view>
+          <image src="https://app-1340721782.cos.ap-beijing.myqcloud.com/R-C.jpg" class="image"></image>
+          <text class="button-text">宋体转化</text>
+        </button>
+        <button class="image-text-button" bindtap="gotowenzivideo">
+          <view class="button-icon"></view>
+          <image src="https://app-1340721782.cos.ap-beijing.myqcloud.com/R-C.gif" class="image"></image>
+          <text class="button-text">文生视频</text>
+        </button>
+      </view>
+
+      <view class="button-row">
+        <button class="image-text-button" bindtap="gotopicturevideo">
+          <view class="button-icon"></view>
+          <image src="https://app-1340721782.cos.ap-beijing.myqcloud.com/6162a1a8dc0534e.jpg" class="image"></image>
+          <text class="button-text">书法对联</text>
+        </button>
+        <button class="image-text-button" bindtap="gotowenzitime">
+          <view class="button-icon"></view>
+          <image src="https://app-1340721782.cos.ap-beijing.myqcloud.com/6Q62hA1fPRVNxv3hMJfAWdayW.jpeg" class="image"></image>
+          <text class="button-text">文字时间轴</text>
+        </button>
+      </view>
+
+      <view class="button-row">
+        <button class="image-text-button" bindtap="gotowenzibox">
+          <view class="button-icon"></view>
+          <image src="https://guhua1.oss-cn-beijing.aliyuncs.com/%E4%B8%8B%E8%BD%BD.jpg" class="image"></image>
+          <text class="button-text">知识盲盒</text>
+        </button>
+        <button class="image-text-button" bindtap="gotowenzipeople">
+          <view class="button-icon"></view>
+          <image src="https://shodo-fam.com/wp-content/uploads/2024/01/C2A000328N000000010PAA.jpg" class="image"></image>
+          <text class="button-text">宋代名人</text>
+        </button>
+      </view>
+    </view>
+    
+    <!-- 2 -->
+    <view hidden="{{currentTab!==1}}" class="tab-content">
+      <view class="button-row">
+        <button class="image-text-button" bindtap="gotoExpand">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/static1/tuozhantubiao.jpg" class="image"></image>
+          <text class="button-text">宋画拓展</text>
+        </button>
+        <button class="image-text-button" bindtap="gotoOld">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/static1/liehenzhanshi.jpg" class="image"></image>
+          <text class="button-text">宋画修复</text>
+        </button>
+      </view>
+
+      <view class="button-row">
+        <button class="image-text-button" bindtap="gotoColorize">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/static1/shangsetubiao.jpg" class="image" ></image>
+          <text class="button-text">宋画上色</text>
+        </button>
+        <button class="image-text-button" bindtap="gotopower">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/tupianqingxi1.jpg" class="image"></image>
+          <text class="button-text">超分辨率实现</text>
+        </button>
+      </view>
+
+      <view class="button-row">
+        <button class="image-text-button" bindtap="gotocompress">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/yasuo2.jpg" class="image" ></image>
+          <text class="button-text">宋画内存压缩</text>
+        </button>
+        <button class="image-text-button" bindtap="gotochange">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/chicunbianhua.png" class="image"></image>
+          <text class="button-text">宋画尺寸变换</text>
+        </button>
+      </view>
+      
+      <view class="button-row">
+        <button class="image-text-button" bindtap="gotoRepairV">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/shipinshangse5.jpg" class="image" ></image>
+          <text class="button-text">视频AI上色</text>
+        </button>
+        <button class="image-text-button" bindtap="gotoClearV">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/shipinqingxi3.jpg" class="image"></image>
+          <text class="button-text">视频清晰度增强</text>
+        </button>
+      </view>
+    </view>
+   
+    <!--3-->
+    <view hidden="{{currentTab!==2}}" class="tab-content">
+      <view class="button-row">
+        <button class="image-text-button" bindtap="gotoMoreStyle">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/fenggebianhuan2.jpg" class="image"></image>
+          <text class="button-text">风格转换</text>
+        </button>
+        <button class="image-text-button" bindtap="gotoCartoon">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/dongmanhua.jpg" class="image"></image>
+          <text class="button-text">宋代人物动漫化</text>
+        </button>
+      </view>
+      
+      <view class="button-row">
+        <button class="image-text-button" bindtap="gotostyle">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/shuimo.jpg" class="image"></image>
+          <text class="button-text">水墨宋风</text>
+        </button>
+        <button class="image-text-button" bindtap="gotoFaceChangeV">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/shipinhuanlian.gif" class="image"></image>
+          <text class="button-text">宋人视频换脸</text>
+        </button>
+      </view>
+      
+      <view class="button-row">
+        <button class="image-text-button" bindtap="gotoMotion">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/dongqilai.gif" class="image"></image>
+          <text class="button-text">宋画人物动起来</text>
+        </button>
+        <button class="image-text-button" bindtap="gotofaceChange">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/huanlian.jpg" class="image"></image>
+          <text class="button-text">宋人创意换脸</text>
+        </button>
+      </view>
+    </view>
+   
+    <!--4-->
+    <view hidden="{{currentTab!==3}}" class="tab-content">
+      <view class="button-row">
+        <button class="image-text-button special" bindtap="gotoDraw">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/shishenghua1.jpg" class="image"></image>
+          <text class="button-text">诗意画境（诗生画）</text>
+        </button>
+        <button class="image-text-button special" bindtap="gotoDrawToText">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/huashengshi3.jpg" class="image"></image>
+          <text class="button-text">画意诗韵（画生诗）</text>
+        </button>
+      </view>
+
+      <view class="button-row">
+        <button class="image-text-button" bindtap="gotoPoster">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/static1/Posteryanshi.png" class="image"></image>
+          <text class="button-text">国风海报生成</text>
+        </button>
+        <button class="image-text-button" bindtap="gotoImgToVedio">
+          <view class="button-icon"></view>
+          <image src="https://guhua-buc-1324634892.cos.ap-shanghai.myqcloud.com/static1/tushengshipin2.gif" class="image"></image>
+          <text class="button-text">宋画生视频</text>
+        </button>
+      </view>
+
+      <view class="button-row">
+        <button class="image-text-button" bindtap="gotoPaintingAnalysis">
+          <view class="button-icon"></view>
+          <text class="button-text">古画赏析AI顾问</text>
+        </button>
+        <button class="image-text-button" bindtap="gotoPaintingAnalysis">
+          <view class="button-icon"></view>
+          <text class="button-text">古画临摹助手</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
+</view>

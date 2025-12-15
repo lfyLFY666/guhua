@@ -1,0 +1,115 @@
+<!--pages/writevideo/writevideo.wxml-->
+<view wx:if="{{ isExamine }}">
+  <view class="page">
+  <view class="page__hd">
+    <view class="page__title">古画处理与创意生成小程序</view>
+    <view class="page__title">图片压缩2x</view>
+  </view>
+<form bindsubmit="game">
+
+<!--选择照片1-->
+<view class="con_list">
+  <view class="list">
+    <view class="img_list">
+      <image class="img" src="{{img3}}" mode="widthFix"></image>
+    </view>
+      <view class="txt_list">
+        <button style="width:130px" class="ch1" plain="true" type="mini"  bindtap="img1">变换前</button>
+      </view>
+  </view>
+  <view class="list list2">
+    <view class="img_list">
+      <image class="img" show-menu-by-longpress  src="{{img4}}"  mode="widthFix"></image>
+    </view>
+    <button style="width:130px" class="ch2" type="mini"  plain="true" >变换后</button>
+  </view>
+</view>
+<!--按钮1-->
+<view class="addBtnView"> 
+<text decode>&nbsp;</text>
+  <button class="bidui" type="default" bindtap="game"  plain="true">像素压缩</button> 
+ 
+</view>
+</form>
+<text>\n\n\n</text>
+</view>
+</view>
+
+<view wx:else>
+<view class="container">
+  <view class="header">
+    <text class="title">书法之美</text>
+    <text class="subtitle">输入一个汉字，生成书写视频</text>
+  </view>
+  
+  <view class="input-section">
+    <view class="input-container">
+      <input 
+        class="input" 
+        placeholder="请输入一个汉字" 
+        model:value="{{inputValue}}"
+        bindconfirm="onConfirm"
+        maxlength="1"
+      />
+      <view class="char-counter">{{inputValue.length}}/1</view>
+    </view>
+    <button class="search-btn" bindtap="onSearch" disabled="{{isLoading}}">
+      <text>{{isLoading ? '生成中...' : '生成视频'}}</text>
+    </button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在查询视频...</text>
+  </view>
+
+  <!-- 结果区域 -->
+  <view class="result-section" wx:if="{{videoUrl || errorMsg}}">
+    <!-- 视频播放器 -->
+    <view wx:if="{{videoUrl}}" class="video-container">
+      <video 
+        id="videoPlayer"
+        src="{{videoUrl}}" 
+        controls 
+        autoplay="{{false}}"
+        initial-time="0" 
+        class="video-player"
+        show-center-play-btn="{{true}}"
+        show-play-btn="{{true}}"
+        show-fullscreen-btn="{{true}}"
+        show-progress="{{true}}"
+        enable-progress-gesture="{{true}}"
+        object-fit="contain"
+        bindload="onVideoLoad"
+        binderror="onVideoError"
+        bindplay="onVideoPlay"
+        bindpause="onVideoPause"
+        bindended="onVideoEnded"
+        bindtimeupdate="onVideoTimeUpdate"
+        bindwaiting="onVideoWaiting"
+        bindcanplay="onVideoCanPlay"
+        bindcanplaythrough="onVideoCanPlayThrough"
+      ></video>
+      <view class="video-info">
+        <text>视频已加载完成，点击播放按钮开始观看</text>
+      </view>
+    </view>
+
+    <!-- 成功消息 -->
+    <view wx:if="{{videoUrl && !errorMsg}}" class="success-message">
+      <text>✓ 视频加载成功！</text>
+    </view>
+
+    <!-- 错误消息 -->
+    <view wx:if="{{errorMsg}}" class="error-msg">
+      <text>{{errorMsg}}</text>
+    </view>
+  </view>
+
+  <!-- 提示文本 -->
+  <view wx:if="{{!videoUrl && !errorMsg && !isLoading}}" class="hint-text">
+    <text>💡 提示：请输入一个汉字，系统将为您展示该汉字的书写视频</text>
+  </view>
+</view>
+</view>
